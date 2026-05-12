@@ -1,0 +1,219 @@
+Great brief. You have **everything needed to generate a world-class premium construction/interior website with AI or a developer**.
+
+Below is a **single, production-grade master prompt** you can paste into **V0 / Framer AI / Webflow AI / Relume / GPT for code / any AI website builder** to generate the **exact website** you want for **MIDHUNA Developers**.
+
+---
+
+## ✅ MASTER PROMPT — PREMIUM WEBSITE FOR *MIDHUNA Developers*
+
+**Copy everything below and paste into the AI builder**
+
+---
+
+**Create a premium, modern, highly responsive, production-ready business website for a Tamil Nadu based construction and interior company named “MIDHUNA Developers”. The design must feel luxurious, trustworthy, and professional — similar to high-end architecture studio websites. Use elegant spacing, bold typography, smooth animations, and a clean grid layout.**
+
+---
+
+### 🎨 Brand Identity
+
+* Company Name: **MIDHUNA Developers**
+* Logo colors: **Purple and Pink gradient**
+* Style: Premium, minimal, architectural, elegant
+* Tone: Trust, quality, craftsmanship, professionalism
+* Target: Home owners, commercial clients, villa owners, shops, offices
+* Region: All over Tamil Nadu
+
+---
+
+### 🧭 Website Sitemap & Pages
+
+Create the following pages and sections with smooth scroll and animations:
+
+1. **Homepage**
+2. **About Studio**
+3. **Services**
+4. **Portfolio Gallery**
+5. **Project Detail Page (dynamic template)**
+6. **Process**
+7. **Testimonials**
+8. **Contact / Book Consultation**
+
+---
+
+### 🏠 Homepage Sections
+
+* Hero section with bold headline:
+
+  > “Crafting Premium Spaces Across Tamil Nadu”
+* Subtext about interiors, civil, exteriors, solar, modular work
+* CTA buttons:
+
+  * WhatsApp Now
+  * View Projects
+* Services highlight grid with icons
+* Featured portfolio preview
+* Why choose us (experience stats)
+* Process preview
+* Testimonials preview
+* Strong call-to-action banner
+* Footer with contact info
+
+---
+
+### 🧑‍💼 About Studio
+
+Include founder story:
+
+> Founded by **Gunasekar**, with 15+ years in interiors, 5+ years in civil construction, 40+ major projects, and 500+ total interior works completed.
+
+Add mission, vision, and trust statement.
+
+---
+
+### 🛠️ Services (with icons)
+
+* Civil Construction (Residential & Commercial)
+* Interior Designing
+* Exterior Designing
+* Modular Works & Plywood
+* Solar Installation with Government Subsidy
+* Renovation & Remodeling
+
+Each service should have icon + description card layout.
+
+---
+
+### 🖼️ Portfolio Gallery
+
+* Masonry or grid premium gallery
+* Filter by: Interiors / Civil / Exterior / Modular / Solar
+* Clicking opens **Project Detail Page**
+
+---
+
+### 📄 Project Detail Page Template
+
+Each project page must include:
+
+* High-resolution gallery
+* Location
+* Project type
+* Area (sq.ft)
+* Description
+* Clean elegant layout
+
+---
+
+### ⚙️ Process Section
+
+Show 6 steps visually:
+
+1. Consultation
+2. Site Visit
+3. Design Planning
+4. Material Selection
+5. Execution
+6. Handover
+
+---
+
+### 💬 Testimonials
+
+Card layout with client feedback.
+
+---
+
+### 📞 Contact / Book Consultation
+
+Include:
+
+* WhatsApp CTA (9962891110)
+* Phone: 6381788840 / 9962891110
+* Email: [midhunawoods2016@gmail.com](mailto:midhunawoods2016@gmail.com)
+* Address 1: Plot no 18A, TNHB Colony, Shanthi Nagar 5th Street, Kolathur, Chennai – 600099
+* Address 2: No.48, 2nd Street, Nehru Nagar, Tiruttani – 631209
+* Working Time: Mon–Sat, 8AM–8PM
+* Google Maps embed
+* Enquiry form
+
+---
+
+### 🌟 Trust Badges
+
+Show badges:
+
+* IndiaMART Verified Supplier
+* 500+ Projects Completed
+* Serving All Over Tamil Nadu
+
+---
+
+### 🔗 Social & Catalog Integration
+
+* Facebook Projects: [https://www.facebook.com/share/185h1Ach1D/](https://www.facebook.com/share/185h1Ach1D/)
+* IndiaMART Catalog: [https://IndiaMART.in/mgO0GxY7](https://IndiaMART.in/mgO0GxY7)
+
+---
+
+### ⚡ Functional Requirements
+
+* Fully mobile responsive
+* SEO optimized structure
+* Fast loading, optimized images
+* Smooth scroll animations
+* Sticky header
+* WhatsApp floating button
+* Instagram/Facebook feed section
+* Premium loader animation using logo
+* Modern footer
+
+---
+
+### 🎨 UI Style Instructions
+
+* White background with purple/pink accents
+* Large headings, lot of whitespace
+* Card-based layouts
+* Smooth hover animations
+* Premium typography (Poppins / Montserrat)
+* Section spacing like architecture studio websites
+* Use subtle shadows and gradients
+
+---
+
+### 🧩 Technical
+
+* Production ready code
+* Clean component structure
+* Easy to update projects dynamically
+* Optimized for performance
+* SEO headings and meta tags
+
+---
+
+### 🏷️ Business Details
+
+Company: MIDHUNA Developers
+GST: 33BDWPG8933L1ZU
+
+---
+
+**Goal:** This website must look like a high-end architecture/interior brand, build strong trust, and convert visitors into WhatsApp enquiries.
+
+---
+
+## ✅ Where to use this prompt
+
+Paste into:
+
+* v0.dev
+* Framer AI
+* Webflow AI
+* Relume
+* ChatGPT (for React / Next.js code)
+* Any AI website builder
+
+---
+
+If you want, next step I can give you:
+**Production Next.js + Tailwind code prompt** or **Framer specific prompt**.

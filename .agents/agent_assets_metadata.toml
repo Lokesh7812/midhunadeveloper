@@ -1,0 +1,50 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "0649AoxtX4Kq-GbmXc-gd"
+uri = "file://artifacts/midhuna/public/portfolio/interior-1.png"
+type = "image"
+title = "Luxury modern living room"
+
+[[generated]]
+id = "cbo1VmNE3F57Np1foRK22"
+uri = "file://artifacts/midhuna/public/portfolio/civil-1.png"
+type = "image"
+title = "Modern contemporary house exterior"
+
+[[generated]]
+id = "neDt6aL4VDriFFAEbQVpO"
+uri = "file://artifacts/midhuna/public/portfolio/modular-1.png"
+type = "image"
+title = "Premium modular kitchen"
+
+[[generated]]
+id = "6sFFY3SMC2W7VKb3ml75D"
+uri = "file://artifacts/midhuna/public/portfolio/interior-2.png"
+type = "image"
+title = "Corporate office interior space"
+
+[[generated]]
+id = "V0Uhbhy5PP_l9ZRF18Z4U"
+uri = "file://artifacts/midhuna/public/portfolio/interior-3.png"
+type = "image"
+title = "Luxury bedroom interior"
+
+[[generated]]
+id = "idq84MFDb4Ltr2Gw8jVuf"
+uri = "file://artifacts/midhuna/public/portfolio/civil-2.png"
+type = "image"
+title = "Modern house under construction"
+
+[[generated]]
+id = "Xka56TUbIV1aOjb8bPUA9"
+uri = "file://artifacts/midhuna/public/portfolio/solar-1.png"
+type = "image"
+title = "Solar panel installation on roof"
+
+[[generated]]
+id = "_FfwuRLCAga5K9SZAuxGl"
+uri = "file://artifacts/midhuna/public/portfolio/renovation-1.png"
+type = "image"
+title = "Renovated modern bathroom"
