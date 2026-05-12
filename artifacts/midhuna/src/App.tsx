@@ -3,6 +3,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFab } from "@/components/layout/WhatsAppFab";
+import { ScrollToTop } from "@/components/layout/ScrollToTop";
 
 import HomePage from "@/pages/home";
 import AboutPage from "@/pages/about";
@@ -45,6 +46,7 @@ function App() {
   return (
     <TooltipProvider>
       <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+        <ScrollToTop />
         <Layout>
           <Router />
         </Layout>
