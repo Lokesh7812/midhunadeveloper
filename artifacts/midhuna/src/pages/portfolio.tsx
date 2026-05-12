@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
 import { projects } from "@/lib/data";
-import { MapPin, Maximize2 } from "lucide-react";
+import { MapPin, ArrowRight } from "lucide-react";
 
 const CATEGORIES = ["All", "Interiors", "Civil", "Exterior", "Modular", "Solar", "Renovation"];
 
@@ -13,37 +13,34 @@ export default function PortfolioPage() {
     document.title = "Portfolio | MIDHUNA Developers";
   }, []);
 
-  const filteredProjects = activeCategory === "All" 
-    ? projects 
-    : projects.filter(p => p.type.toLowerCase() === activeCategory.toLowerCase());
+  const filteredProjects =
+    activeCategory === "All"
+      ? projects
+      : projects.filter((p) => p.type.toLowerCase() === activeCategory.toLowerCase());
 
   return (
-    <main className="w-full pt-28 pb-20 bg-gray-50 min-h-screen">
-      {/* HEADER */}
-      <section className="container mx-auto px-4 md:px-6 mb-16 text-center max-w-4xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
-            Our <span className="gradient-text">Masterworks</span>
+    <main className="w-full pt-28 pb-24 bg-[#F8F8F8] min-h-screen">
+
+      {/* ─── HEADER ───────────────────────────────────────────── */}
+      <section className="container mx-auto px-6 md:px-10 mb-16">
+        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+          <p className="luxury-label mb-5">Selected Work</p>
+          <h1 className="font-serif text-5xl md:text-6xl font-bold text-[#111111] leading-tight mb-10 max-w-xl">
+            Our Masterworks
           </h1>
-          <p className="text-lg text-gray-600 leading-relaxed mb-10">
-            Explore a curated selection of our finest construction, interior, and architectural projects completed across Tamil Nadu.
-          </p>
 
           {/* FILTER TABS */}
-          <div className="flex flex-wrap justify-center gap-3">
+          <div className="flex flex-wrap gap-3">
             {CATEGORIES.map((category) => (
               <button
                 key={category}
                 onClick={() => setActiveCategory(category)}
-                className={`px-6 py-2.5 rounded-full text-sm font-medium transition-all ${
+                className={`px-5 py-2 text-xs font-medium uppercase tracking-widest transition-colors ${
                   activeCategory === category
-                    ? "gradient-bg shadow-md"
-                    : "bg-white text-gray-600 hover:bg-gray-100 border border-gray-200"
+                    ? "bg-[#111111] text-white"
+                    : "bg-white border border-gray-200 text-gray-500 hover:border-[#111111] hover:text-[#111111]"
                 }`}
+                data-testid={`filter-${category.toLowerCase()}`}
               >
                 {category}
               </button>
@@ -52,51 +49,49 @@ export default function PortfolioPage() {
         </motion.div>
       </section>
 
-      {/* GALLERY GRID */}
-      <section className="container mx-auto px-4 md:px-6">
-        <motion.div layout className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {/* ─── GALLERY GRID ─────────────────────────────────────── */}
+      <section className="container mx-auto px-6 md:px-10">
+        <motion.div layout className="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-gray-200">
           <AnimatePresence>
             {filteredProjects.map((project) => (
               <motion.div
                 key={project.id}
                 layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
                 transition={{ duration: 0.3 }}
-                className="group relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-gray-100"
+                className="group bg-white"
               >
-                <div className="relative aspect-[4/3] overflow-hidden bg-gray-100">
-                  <img 
-                    src={project.image} 
-                    alt={project.title} 
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                <div className="relative overflow-hidden" style={{ aspectRatio: "4/3" }}>
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gray-900/0 group-hover:bg-gray-900/40 transition-colors duration-300 flex items-center justify-center">
-                    <Link href={`/portfolio/${project.id}`} className="w-12 h-12 bg-white rounded-full flex items-center justify-center text-primary scale-0 group-hover:scale-100 transition-transform duration-300 shadow-xl">
-                      <Maximize2 className="w-5 h-5" />
+                  <div className="absolute inset-0 bg-[#111111]/0 group-hover:bg-[#111111]/50 transition-colors duration-400 flex items-center justify-center">
+                    <Link
+                      href={`/portfolio/${project.id}`}
+                      className="px-5 py-2.5 bg-white text-[#111111] text-xs font-medium uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-[#C6A75E] hover:text-white"
+                    >
+                      View Project
                     </Link>
                   </div>
-                  
-                  {/* Badge */}
-                  <div className="absolute top-4 left-4 px-3 py-1 bg-white/90 backdrop-blur text-gray-900 text-xs font-bold rounded-full uppercase tracking-wider">
+                  <div className="absolute top-4 left-4 px-3 py-1 bg-[#111111] text-white text-xs font-medium uppercase tracking-widest">
                     {project.type}
                   </div>
                 </div>
 
-                <div className="p-6">
-                  <div className="flex items-center gap-2 text-primary font-medium text-sm mb-2">
-                    <MapPin className="w-4 h-4" />
-                    {project.location}
-                  </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">
-                    <Link href={`/portfolio/${project.id}`} className="hover:text-primary transition-colors">
-                      {project.title}
+                <div className="p-6 border-t border-gray-100">
+                  <p className="luxury-label mb-2">
+                    <MapPin className="w-3 h-3 inline mr-1" />{project.location}
+                  </p>
+                  <h3 className="font-serif text-xl font-bold text-[#111111]">
+                    <Link href={`/portfolio/${project.id}`} className="hover:text-[#C6A75E] transition-colors inline-flex items-center gap-2 group/link">
+                      {project.title} <ArrowRight className="w-4 h-4 opacity-0 group-hover/link:opacity-100 transition-opacity" />
                     </Link>
                   </h3>
-                  <div className="flex items-center text-sm text-gray-500">
-                    <span className="font-semibold text-gray-700 mr-2">Area:</span> {project.area}
-                  </div>
+                  <p className="text-xs text-gray-400 mt-1">{project.area}</p>
                 </div>
               </motion.div>
             ))}
@@ -104,8 +99,8 @@ export default function PortfolioPage() {
         </motion.div>
 
         {filteredProjects.length === 0 && (
-          <div className="text-center py-20">
-            <p className="text-gray-500 text-lg">No projects found in this category.</p>
+          <div className="text-center py-24">
+            <p className="text-gray-400 font-serif text-lg">No projects found in this category.</p>
           </div>
         )}
       </section>

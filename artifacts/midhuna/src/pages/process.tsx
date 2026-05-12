@@ -1,16 +1,26 @@
 import { useEffect } from "react";
 import { motion } from "framer-motion";
-import { processSteps } from "@/lib/data";
-import { MessageSquare, MapPin, PenTool, Layers, HardHat, Key } from "lucide-react";
+import { Link } from "wouter";
+import { processSteps, companyInfo } from "@/lib/data";
+import { MessageSquare, MapPin, PenTool, Layers, HardHat, Key, MessageCircle } from "lucide-react";
 
 const iconMap: Record<string, React.ReactNode> = {
-  MessageSquare: <MessageSquare className="w-8 h-8" />,
-  MapPin: <MapPin className="w-8 h-8" />,
-  PenTool: <PenTool className="w-8 h-8" />,
-  Layers: <Layers className="w-8 h-8" />,
-  HardHat: <HardHat className="w-8 h-8" />,
-  Key: <Key className="w-8 h-8" />,
+  MessageSquare: <MessageSquare className="w-7 h-7" />,
+  MapPin: <MapPin className="w-7 h-7" />,
+  PenTool: <PenTool className="w-7 h-7" />,
+  Layers: <Layers className="w-7 h-7" />,
+  HardHat: <HardHat className="w-7 h-7" />,
+  Key: <Key className="w-7 h-7" />,
 };
+
+const stepDetails = [
+  "We begin by listening carefully to your vision, budget, and timeline — forming a clear, detailed project brief before any work begins.",
+  "Our engineers visit your site to take precise measurements and assess structural and environmental factors that shape the design.",
+  "We present 2D layouts and 3D visualisations so you can see exactly what the final result will look like before execution.",
+  "We help you select the finest materials, balancing aesthetics, durability, and cost to achieve the ideal outcome.",
+  "Our skilled workforce takes over the site, executing the plan with rigorous precision under constant expert supervision.",
+  "We conduct a thorough final quality inspection before presenting you with the keys to your pristine new space.",
+];
 
 export default function ProcessPage() {
   useEffect(() => {
@@ -18,72 +28,73 @@ export default function ProcessPage() {
   }, []);
 
   return (
-    <main className="w-full pt-28 pb-20 bg-white">
-      {/* HEADER */}
-      <section className="container mx-auto px-4 md:px-6 mb-20 text-center max-w-4xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
-            The MIDHUNA <span className="gradient-text">Methodology</span>
+    <main className="w-full pt-28 pb-24 bg-white">
+
+      {/* ─── HEADER ───────────────────────────────────────────── */}
+      <section className="container mx-auto px-6 md:px-10 mb-24">
+        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+          <p className="luxury-label mb-5">How We Work</p>
+          <h1 className="font-serif text-5xl md:text-6xl font-bold text-[#111111] leading-tight max-w-2xl">
+            The MIDHUNA Methodology
           </h1>
-          <p className="text-lg text-gray-600 leading-relaxed">
-            We follow a structured, transparent 6-step process to ensure every project is delivered on time, within budget, and beyond expectations.
+          <span className="block w-12 h-px bg-[#C6A75E] mt-10 mb-6" />
+          <p className="text-gray-500 max-w-xl leading-relaxed">
+            A structured, transparent six-step process ensuring every project is delivered on time, within budget, and beyond expectations.
           </p>
         </motion.div>
       </section>
 
-      {/* TIMELINE */}
-      <section className="container mx-auto px-4 md:px-6 max-w-5xl relative">
-        {/* Central Line */}
-        <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-gray-100 transform -translate-x-1/2"></div>
-
-        <div className="space-y-12 md:space-y-0 relative">
-          {processSteps.map((step, i) => {
-            const isEven = i % 2 === 0;
-            return (
-              <motion.div
-                key={step.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                className={`relative flex flex-col md:flex-row items-center ${isEven ? 'md:flex-row-reverse' : ''}`}
-              >
-                {/* Timeline Dot */}
-                <div className="hidden md:flex absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full border-4 border-white bg-primary text-white items-center justify-center font-bold z-10 shadow-md">
-                  {i + 1}
+      {/* ─── STEPS ────────────────────────────────────────────── */}
+      <section className="container mx-auto px-6 md:px-10">
+        <div className="grid md:grid-cols-2 gap-px bg-gray-200">
+          {processSteps.map((step, i) => (
+            <motion.div
+              key={step.id}
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.55, delay: (i % 2) * 0.1 }}
+              className="bg-white p-10 md:p-12 group hover:bg-[#F8F8F8] transition-colors"
+            >
+              <div className="flex items-start gap-6">
+                <div className="shrink-0">
+                  <p className="font-serif text-5xl font-bold text-[#EBEBEB] leading-none select-none group-hover:text-[#E0E0E0] transition-colors">
+                    0{i + 1}
+                  </p>
                 </div>
-
-                {/* Content Box */}
-                <div className={`w-full md:w-1/2 ${isEven ? 'md:pl-16' : 'md:pr-16'} text-center md:text-left`}>
-                  <div className="bg-gray-50 p-8 rounded-3xl border border-gray-100 hover:shadow-xl transition-shadow duration-300 relative group">
-                    {/* Mobile Number */}
-                    <div className="md:hidden absolute -top-4 -left-4 w-10 h-10 rounded-full gradient-bg text-white flex items-center justify-center font-bold shadow-md">
-                      {i + 1}
-                    </div>
-                    
-                    <div className="w-16 h-16 rounded-2xl bg-white flex items-center justify-center text-primary mb-6 shadow-sm group-hover:scale-110 transition-transform mx-auto md:mx-0">
-                      {iconMap[step.icon]}
-                    </div>
-                    
-                    <h3 className="text-2xl font-bold text-gray-900 mb-3">{step.title}</h3>
-                    <p className="text-gray-600 leading-relaxed text-lg">
-                      {step.description}. {
-                        i === 0 ? "We start by listening to your needs, budget, and timeline to form a clear project brief." :
-                        i === 1 ? "Our engineers visit the site to take accurate measurements and assess structural/environmental factors." :
-                        i === 2 ? "We present 2D layouts and 3D visualisations so you can see exactly what the final result will look like." :
-                        i === 3 ? "We help you select the best materials, balancing aesthetics, durability, and cost." :
-                        i === 4 ? "Our skilled workforce takes over the site, executing the plan with precision under strict supervision." :
-                        "We conduct a rigorous final quality check before handing over the keys to your pristine new space."
-                      }
-                    </p>
+                <div>
+                  <div className="text-[#C6A75E] mb-4 group-hover:scale-110 transition-transform inline-block">
+                    {iconMap[step.icon]}
                   </div>
+                  <h3 className="font-serif text-2xl font-bold text-[#111111] mb-3">{step.title}</h3>
+                  <span className="block w-8 h-px bg-[#C6A75E] mb-4" />
+                  <p className="text-gray-500 leading-relaxed text-sm">{stepDetails[i]}</p>
                 </div>
-              </motion.div>
-            );
-          })}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* ─── CTA ──────────────────────────────────────────────── */}
+      <section className="container mx-auto px-6 md:px-10 mt-24">
+        <div className="bg-[#111111] p-14 md:p-20 text-center">
+          <p className="luxury-label text-[#C6A75E] mb-5">Begin the Journey</p>
+          <h2 className="font-serif text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+            Ready to Start Your Project?
+          </h2>
+          <p className="text-gray-500 mb-10 max-w-xl mx-auto leading-relaxed">
+            Reach out on WhatsApp and we'll walk you through the consultation process — no obligation, no wait.
+          </p>
+          <a
+            href={`https://wa.me/91${companyInfo.whatsapp}`}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 px-10 py-4 bg-[#C6A75E] text-white text-sm font-medium tracking-wide hover:bg-[#b8963c] transition-colors"
+            data-testid="process-cta-whatsapp"
+          >
+            <MessageCircle className="w-4 h-4" /> Book a Consultation
+          </a>
         </div>
       </section>
     </main>

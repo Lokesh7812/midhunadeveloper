@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
@@ -35,79 +35,47 @@
   --font-serif: var(--app-font-serif);
   --font-mono: var(--app-font-mono);
 
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
   --radius-xl: calc(var(--radius) + 4px);
 }
 
 :root {
-  --background: 0 0% 98%; /* #FAFAFA */
-  --foreground: 0 0% 9%;
+  --background: 0 0% 97%;     /* #F8F8F8 warm white */
+  --foreground: 0 0% 7%;      /* #111111 deep charcoal */
 
-  --border: 220 13% 91%;
-  --input: 220 13% 91%;
-  --ring: 262 83% 58%;
+  --border: 0 0% 88%;
+  --input: 0 0% 88%;
+  --ring: 38 47% 57%;         /* gold */
 
   --card: 0 0% 100%;
-  --card-foreground: 0 0% 9%;
-  --card-border: 220 13% 91%;
+  --card-foreground: 0 0% 7%;
+  --card-border: 0 0% 90%;
 
   --popover: 0 0% 100%;
-  --popover-foreground: 0 0% 9%;
-  --popover-border: 220 13% 91%;
+  --popover-foreground: 0 0% 7%;
+  --popover-border: 0 0% 90%;
 
-  --primary: 262 83% 58%; /* #7C3AED */
+  --primary: 0 0% 7%;         /* #111111 charcoal */
   --primary-foreground: 0 0% 100%;
 
-  --secondary: 330 81% 60%; /* #EC4899 */
-  --secondary-foreground: 0 0% 100%;
+  --secondary: 0 0% 97%;      /* warm white */
+  --secondary-foreground: 0 0% 7%;
 
-  --muted: 210 40% 96.1%;
-  --muted-foreground: 215.4 16.3% 46.9%;
+  --muted: 0 0% 93%;
+  --muted-foreground: 0 0% 45%;
 
-  --accent: 210 40% 96.1%;
-  --accent-foreground: 222.2 47.4% 11.2%;
+  --accent: 38 47% 57%;       /* #C6A75E muted gold */
+  --accent-foreground: 0 0% 100%;
 
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 210 40% 98%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
 
-  --app-font-sans: 'Poppins', sans-serif;
-  --app-font-serif: Georgia, serif;
+  --app-font-sans: 'Inter', sans-serif;
+  --app-font-serif: 'Playfair Display', Georgia, serif;
   --app-font-mono: Menlo, monospace;
-  --radius: 0.5rem;
-}
-
-.dark {
-  --background: 0 0% 9%;
-  --foreground: 0 0% 98%;
-
-  --border: 216 34% 17%;
-  --input: 216 34% 17%;
-  --ring: 262 83% 58%;
-
-  --card: 0 0% 12%;
-  --card-foreground: 0 0% 98%;
-  --card-border: 216 34% 17%;
-
-  --popover: 0 0% 12%;
-  --popover-foreground: 0 0% 98%;
-  --popover-border: 216 34% 17%;
-
-  --primary: 262 83% 58%;
-  --primary-foreground: 0 0% 100%;
-
-  --secondary: 330 81% 60%;
-  --secondary-foreground: 0 0% 100%;
-
-  --muted: 216 34% 17%;
-  --muted-foreground: 215 20.2% 65.1%;
-
-  --accent: 216 34% 17%;
-  --accent-foreground: 210 40% 98%;
-
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 210 40% 98%;
+  --radius: 0.25rem;          /* sharp edges */
 }
 
 @layer base {
@@ -117,17 +85,53 @@
 
   body {
     @apply font-sans antialiased bg-background text-foreground;
+    color: #111111;
+    background-color: #F8F8F8;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Playfair Display', Georgia, serif;
   }
 }
 
+/* Legacy utility classes — redefined as solid luxury colors */
 .gradient-text {
-  @apply text-transparent bg-clip-text bg-gradient-to-br from-[#7C3AED] to-[#EC4899];
+  color: #C6A75E;
 }
 
 .gradient-bg {
-  @apply bg-gradient-to-br from-[#7C3AED] to-[#EC4899] text-white;
+  background-color: #111111;
+  color: #ffffff;
 }
 
 .gradient-hover {
-  @apply hover:bg-gradient-to-br hover:from-[#7C3AED] hover:to-[#EC4899] hover:text-white transition-all duration-300;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.gradient-hover:hover {
+  background-color: #2a2a2a;
+  color: #ffffff;
+}
+
+/* Gold accent utilities */
+.gold-text   { color: #C6A75E; }
+.gold-bg     { background-color: #C6A75E; color: #ffffff; }
+.gold-border { border-color: #C6A75E; }
+
+/* Luxury label */
+.luxury-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #C6A75E;
+  font-weight: 500;
+}
+
+/* Section divider line */
+.gold-rule {
+  display: block;
+  width: 3rem;
+  height: 1px;
+  background-color: #C6A75E;
+  margin-bottom: 1.5rem;
 }

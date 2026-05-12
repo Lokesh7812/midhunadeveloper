@@ -1,0 +1,129 @@
+Redesign the entire MIDHUNA Developers website to feel ultra-premium, architectural, and luxury-focused.
+
+❗ STRICT DESIGN RULES
+Remove ALL gradients completely.
+No gradient backgrounds
+No gradient buttons
+No gradient text
+No pink-purple blending
+Use only solid luxury colors
+Remove any playful or startup-style design.
+This is NOT a tech startup.
+This is a premium construction & interior studio.
+🎨 New Color Direction (Luxury Palette Only)
+
+Use solid colors only:
+
+Primary: Deep Charcoal #111111
+Secondary: Warm White #F8F8F8
+Accent: Muted Gold #C6A75E
+Optional Accent: Dark Bronze #8C6B3F
+
+Buttons:
+
+Background: Black or Gold
+Text: White
+Hover: Slight darken effect (no gradient)
+
+The website must feel like:
+
+Luxury architecture firm
+High-end interior studio
+Minimal European design
+Elegant and mature
+🔠 Typography (Very Important)
+
+Remove current soft/lazy fonts.
+
+Use premium typography:
+
+Headings:
+
+Playfair Display
+OR
+Cormorant Garamond
+OR
+Libre Baskerville
+
+Body text:
+
+Inter
+OR
+DM Sans
+OR
+Source Sans 3
+
+Rules:
+
+Large bold elegant headings
+Tight letter spacing
+Clean readable body text
+No bubbly fonts
+No overly rounded fonts
+🧱 Layout Direction
+More white space
+Bigger section spacing
+Strong grid alignment
+Clean sharp edges
+Subtle shadows only
+No flashy effects
+
+Hero section:
+
+Large serif heading
+Minimal subtitle
+Strong black button
+Refined spacing
+
+Remove colorful badges.
+Make stats minimal and elegant.
+
+🖼 Image Treatment
+Slightly darker overlay
+Sharp rectangular corners
+No overly rounded cards
+Clean framed layout
+High contrast
+🧭 Navigation
+Clean black header
+Simple typography
+No bright colored nav items
+Active link underline style
+
+CTA in header:
+
+Solid black or gold button
+Text: “Contact on WhatsApp”
+No gradient
+📱 Mobile Design
+Clean stacked layout
+Generous padding
+Large readable headings
+No cramped sections
+🚫 Remove These Immediately
+Gradient backgrounds
+Pink/purple blending
+Soft pastel feel
+Bubble style buttons
+Startup SaaS look
+Overuse of shadows
+Too rounded corners
+🎯 Final Goal
+
+The website must look like:
+
+A ₹10 crore interior brand
+A high-end architecture firm
+A serious construction company
+Luxury minimal design
+
+It must feel:
+
+Confident
+Elegant
+Timeless
+Professional
+Premium
+
+Apply these changes consistently across ALL pages:
+Homepage, About, Services, Portfolio, Process, Testimonials, Contact.

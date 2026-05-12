@@ -12,6 +12,11 @@ const services = [
   "Renovation & Remodeling",
 ];
 
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  visible: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.55, delay: i * 0.07 } }),
+};
+
 export default function ContactPage() {
   useEffect(() => {
     document.title = "Contact Us | MIDHUNA Developers";
@@ -21,181 +26,167 @@ export default function ContactPage() {
   const callHref = `tel:+91${companyInfo.phone}`;
 
   return (
-    <main className="w-full pt-28 pb-20 bg-gray-50 min-h-screen">
-      {/* HEADER */}
-      <section className="container mx-auto px-4 md:px-6 mb-16 text-center max-w-3xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
-            Let's Build <span className="gradient-text">Together</span>
+    <main className="w-full pt-28 pb-24 bg-[#F8F8F8] min-h-screen">
+
+      {/* ─── HEADER ───────────────────────────────────────────── */}
+      <section className="container mx-auto px-6 md:px-10 mb-20">
+        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+          <p className="luxury-label mb-5">Get in Touch</p>
+          <h1 className="font-serif text-5xl md:text-6xl font-bold text-[#111111] leading-tight max-w-xl">
+            Let's Build Together
           </h1>
-          <p className="text-lg text-gray-600 leading-relaxed">
-            Whether you need a complete civil construction, premium interiors, or solar installation —
-            reach out instantly on WhatsApp or call us directly. No forms, no wait.
+          <span className="block w-12 h-px bg-[#C6A75E] mt-10 mb-6" />
+          <p className="text-gray-500 max-w-xl leading-relaxed">
+            Reach out instantly on WhatsApp or call us directly. Our experts are available Mon–Sat, 8AM–8PM.
           </p>
         </motion.div>
       </section>
 
-      {/* PRIMARY CTAs */}
-      <section className="container mx-auto px-4 md:px-6 max-w-4xl mb-20">
-        <div className="grid md:grid-cols-2 gap-6">
+      {/* ─── PRIMARY CTAs ─────────────────────────────────────── */}
+      <section className="container mx-auto px-6 md:px-10 mb-20">
+        <div className="grid md:grid-cols-2 gap-5">
           <motion.a
             href={waBase}
             target="_blank"
             rel="noreferrer"
             data-testid="contact-whatsapp-btn"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            whileHover={{ scale: 1.02, y: -4 }}
-            className="flex flex-col items-center justify-center gap-4 p-10 rounded-3xl bg-[#25D366] text-white shadow-xl shadow-[#25D366]/30 hover:bg-[#22c35e] transition-colors group"
+            variants={fadeUp} initial="hidden" animate="visible" custom={0}
+            whileHover={{ y: -4 }}
+            className="flex flex-col items-center justify-center gap-5 p-14 bg-[#25D366] text-white group hover:bg-[#22c35e] transition-colors"
           >
-            <div className="w-20 h-20 rounded-full bg-white/20 flex items-center justify-center group-hover:scale-110 transition-transform">
-              <MessageCircle className="w-10 h-10" />
+            <div className="w-16 h-16 border border-white/30 flex items-center justify-center group-hover:border-white/60 transition-colors">
+              <MessageCircle className="w-8 h-8" />
             </div>
             <div className="text-center">
-              <p className="text-2xl font-bold mb-1">Chat on WhatsApp</p>
-              <p className="text-white/80 text-sm">Instant reply · Available Mon–Sat, 8AM–8PM</p>
+              <p className="font-serif text-2xl font-bold mb-1">Chat on WhatsApp</p>
+              <p className="text-white/70 text-sm">Instant reply · Mon–Sat, 8AM–8PM</p>
             </div>
-            <span className="inline-flex items-center gap-2 text-sm font-semibold bg-white/20 px-4 py-2 rounded-full">
-              +91 {companyInfo.whatsapp} <ArrowRight className="w-4 h-4" />
+            <span className="text-sm font-medium border-b border-white/40 pb-0.5">
+              +91 {companyInfo.whatsapp}
             </span>
           </motion.a>
 
           <motion.a
             href={callHref}
             data-testid="contact-call-btn"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            whileHover={{ scale: 1.02, y: -4 }}
-            className="flex flex-col items-center justify-center gap-4 p-10 rounded-3xl gradient-bg text-white shadow-xl shadow-primary/30 transition-opacity hover:opacity-90 group"
+            variants={fadeUp} initial="hidden" animate="visible" custom={0.1}
+            whileHover={{ y: -4 }}
+            className="flex flex-col items-center justify-center gap-5 p-14 bg-[#111111] text-white group hover:bg-[#1a1a1a] transition-colors"
           >
-            <div className="w-20 h-20 rounded-full bg-white/20 flex items-center justify-center group-hover:scale-110 transition-transform">
-              <PhoneCall className="w-10 h-10" />
+            <div className="w-16 h-16 border border-white/20 flex items-center justify-center group-hover:border-[#C6A75E] transition-colors">
+              <PhoneCall className="w-8 h-8" />
             </div>
             <div className="text-center">
-              <p className="text-2xl font-bold mb-1">Call Now</p>
-              <p className="text-white/80 text-sm">Talk to an expert immediately</p>
+              <p className="font-serif text-2xl font-bold mb-1">Call Now</p>
+              <p className="text-gray-500 text-sm">Talk to an expert immediately</p>
             </div>
-            <span className="inline-flex items-center gap-2 text-sm font-semibold bg-white/20 px-4 py-2 rounded-full">
-              +91 {companyInfo.phone} <ArrowRight className="w-4 h-4" />
+            <span className="text-sm font-medium text-[#C6A75E] border-b border-[#C6A75E]/40 pb-0.5">
+              +91 {companyInfo.phone}
             </span>
           </motion.a>
         </div>
       </section>
 
-      {/* ENQUIRE BY SERVICE */}
-      <section className="container mx-auto px-4 md:px-6 max-w-4xl mb-20">
-        <h2 className="text-2xl font-bold text-gray-900 mb-8 text-center">Book a Consultation by Service</h2>
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+      {/* ─── ENQUIRE BY SERVICE ───────────────────────────────── */}
+      <section className="container mx-auto px-6 md:px-10 mb-20">
+        <h2 className="font-serif text-2xl font-bold text-[#111111] mb-8">Book a Consultation by Service</h2>
+        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3">
           {services.map((service, i) => (
             <motion.a
               key={service}
-              href={`${waBase}?text=Hi%2C%20I%20am%20interested%20in%20${encodeURIComponent(service)}%20services.%20Please%20get%20in%20touch.`}
+              href={`${waBase}?text=Hi%2C%20I%20am%20interested%20in%20${encodeURIComponent(service)}%20services.`}
               target="_blank"
               rel="noreferrer"
               data-testid={`service-whatsapp-${i}`}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.07 }}
-              whileHover={{ y: -4 }}
-              className="flex items-center justify-between gap-3 p-5 rounded-2xl bg-white border border-gray-100 shadow-sm hover:shadow-md hover:border-primary/30 transition-all group"
+              variants={fadeUp} initial="hidden" whileInView="visible" custom={i * 0.5} viewport={{ once: true }}
+              whileHover={{ x: 4 }}
+              className="flex items-center justify-between gap-3 p-5 bg-white border border-gray-100 hover:border-[#C6A75E] transition-colors group"
             >
-              <span className="font-semibold text-gray-800 group-hover:text-primary transition-colors text-sm">{service}</span>
-              <MessageCircle className="w-5 h-5 text-[#25D366] shrink-0" />
+              <span className="text-sm font-medium text-[#111111] group-hover:text-[#C6A75E] transition-colors">{service}</span>
+              <ArrowRight className="w-4 h-4 text-gray-300 group-hover:text-[#C6A75E] transition-colors shrink-0" />
             </motion.a>
           ))}
         </div>
       </section>
 
-      {/* CONTACT INFO */}
-      <section className="container mx-auto px-4 md:px-6 max-w-4xl">
-        <div className="bg-gray-900 text-white rounded-3xl p-10 md:p-12 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-72 h-72 bg-primary/20 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-72 h-72 bg-secondary/20 rounded-full blur-3xl pointer-events-none" />
+      {/* ─── CONTACT INFO ─────────────────────────────────────── */}
+      <section className="container mx-auto px-6 md:px-10">
+        <div className="bg-[#111111] text-white">
+          <div className="grid md:grid-cols-2 gap-0 divide-y md:divide-y-0 md:divide-x divide-[#1e1e1e]">
 
-          <div className="relative z-10 grid md:grid-cols-2 gap-10">
-            <div>
-              <h2 className="text-3xl font-bold mb-8">Contact Information</h2>
+            <div className="p-12">
+              <h2 className="font-serif text-2xl font-bold mb-8">Contact Information</h2>
               <ul className="space-y-7">
-                <li className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center shrink-0">
-                    <Phone className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <p className="text-gray-400 text-sm font-medium mb-1">Call Us</p>
-                    <a href={`tel:+91${companyInfo.phone}`} data-testid="info-phone-1" className="text-lg font-semibold hover:text-primary transition-colors block">+91 {companyInfo.phone}</a>
-                    <a href={`tel:+91${companyInfo.whatsapp}`} data-testid="info-phone-2" className="text-lg font-semibold hover:text-primary transition-colors block">+91 {companyInfo.whatsapp}</a>
-                  </div>
-                </li>
-
-                <li className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center shrink-0">
-                    <Mail className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <p className="text-gray-400 text-sm font-medium mb-1">Email Us</p>
-                    <a href={`mailto:${companyInfo.email}`} data-testid="info-email" className="text-lg font-semibold hover:text-primary transition-colors">{companyInfo.email}</a>
-                  </div>
-                </li>
-
-                <li className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center shrink-0">
-                    <Clock className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <p className="text-gray-400 text-sm font-medium mb-1">Working Hours</p>
-                    <p className="text-lg font-semibold">{companyInfo.workingHours}</p>
-                  </div>
-                </li>
+                {[
+                  {
+                    icon: <Phone className="w-4 h-4" />,
+                    label: "Call Us",
+                    content: (
+                      <div>
+                        <a href={`tel:+91${companyInfo.phone}`} className="text-base font-medium hover:text-[#C6A75E] transition-colors block">+91 {companyInfo.phone}</a>
+                        <a href={`tel:+91${companyInfo.whatsapp}`} className="text-base font-medium hover:text-[#C6A75E] transition-colors block">+91 {companyInfo.whatsapp}</a>
+                      </div>
+                    ),
+                  },
+                  {
+                    icon: <Mail className="w-4 h-4" />,
+                    label: "Email Us",
+                    content: <a href={`mailto:${companyInfo.email}`} className="text-base font-medium hover:text-[#C6A75E] transition-colors">{companyInfo.email}</a>,
+                  },
+                  {
+                    icon: <Clock className="w-4 h-4" />,
+                    label: "Working Hours",
+                    content: <p className="text-base font-medium">{companyInfo.workingHours}</p>,
+                  },
+                ].map((item) => (
+                  <li key={item.label} className="flex items-start gap-4">
+                    <div className="w-9 h-9 border border-[#2a2a2a] flex items-center justify-center text-[#C6A75E] shrink-0">
+                      {item.icon}
+                    </div>
+                    <div>
+                      <p className="text-xs text-gray-600 uppercase tracking-widest mb-1.5">{item.label}</p>
+                      {item.content}
+                    </div>
+                  </li>
+                ))}
               </ul>
             </div>
 
-            <div>
-              <h2 className="text-3xl font-bold mb-8">Our Offices</h2>
-              <ul className="space-y-7">
-                <li className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center shrink-0">
-                    <MapPin className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <p className="text-gray-400 text-sm font-medium mb-1">Head Office — Chennai</p>
-                    <p className="text-base leading-relaxed">{companyInfo.address1}</p>
-                  </div>
-                </li>
-
-                <li className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center shrink-0">
-                    <MapPin className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <p className="text-gray-400 text-sm font-medium mb-1">Branch Office — Tiruttani</p>
-                    <p className="text-base leading-relaxed">{companyInfo.address2}</p>
-                  </div>
-                </li>
+            <div className="p-12">
+              <h2 className="font-serif text-2xl font-bold mb-8">Our Offices</h2>
+              <ul className="space-y-7 mb-10">
+                {[
+                  { label: "Head Office — Chennai", address: companyInfo.address1 },
+                  { label: "Branch Office — Tiruttani", address: companyInfo.address2 },
+                ].map((office) => (
+                  <li key={office.label} className="flex items-start gap-4">
+                    <div className="w-9 h-9 border border-[#2a2a2a] flex items-center justify-center text-[#C6A75E] shrink-0">
+                      <MapPin className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <p className="text-xs text-gray-600 uppercase tracking-widest mb-1.5">{office.label}</p>
+                      <p className="text-sm text-gray-400 leading-relaxed">{office.address}</p>
+                    </div>
+                  </li>
+                ))}
               </ul>
 
-              <div className="mt-10 flex flex-col sm:flex-row gap-4">
+              <div className="flex flex-col gap-3">
                 <a
                   href={waBase}
                   target="_blank"
                   rel="noreferrer"
                   data-testid="info-whatsapp-btn"
-                  className="flex-1 inline-flex justify-center items-center gap-2 px-5 py-4 rounded-xl bg-[#25D366] text-white font-bold hover:bg-[#20bd5a] transition-colors"
+                  className="flex items-center justify-center gap-2 py-3.5 bg-[#25D366] text-white text-sm font-medium hover:bg-[#20bd5a] transition-colors"
                 >
-                  <MessageCircle className="w-5 h-5" /> Book on WhatsApp
+                  <MessageCircle className="w-4 h-4" /> Book on WhatsApp
                 </a>
                 <a
                   href={callHref}
                   data-testid="info-call-btn"
-                  className="flex-1 inline-flex justify-center items-center gap-2 px-5 py-4 rounded-xl bg-white/10 border border-white/20 text-white font-bold hover:bg-white/20 transition-colors"
+                  className="flex items-center justify-center gap-2 py-3.5 border border-[#2a2a2a] text-white text-sm font-medium hover:border-[#C6A75E] hover:text-[#C6A75E] transition-colors"
                 >
-                  <PhoneCall className="w-5 h-5" /> Talk to Expert
+                  <PhoneCall className="w-4 h-4" /> Talk to Expert
                 </a>
               </div>
             </div>
